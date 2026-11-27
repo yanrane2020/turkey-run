@@ -1,0 +1,26 @@
+/* Gobble Getaway page: the 16:9 canvas centred on a warm autumn backdrop, scaled to fit the window. */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(circle at 50% 40%, #5a2e1f 0%, #2b1a12 70%);
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
