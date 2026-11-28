@@ -99,7 +99,7 @@ function drawFarmerMeter(ctx, run) {
   const status = {
     chasing: ['CHASING', '#ff9a3c'],
     spotted: ['SPOTTED!', '#ff4a3a'],
-    searching: ['HIDDEN · SEARCHING', '#a6e06a'],
+    searching: ['SEARCHING ?', '#a6e06a'],
   }[farmer.mode];
   outlinedText(ctx, 'FARMER', x + 16, y + 17, { size: 13, fill: '#f4c13d', width: 3, align: 'left', family: FONT });
   outlinedText(ctx, status[0], x + 180, y + 17, { size: 13, fill: status[1], width: 3, align: 'right', family: FONT });

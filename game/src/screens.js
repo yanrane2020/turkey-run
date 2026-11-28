@@ -128,7 +128,7 @@ export function drawPause(ctx) {
 }
 
 // End screen: an illustrated card on the left, the verdict, the run's numbers and the buttons.
-export function drawEnd(ctx, run, best, isNewBest, t) {
+export function drawEnd(ctx, run, best, isNewBest, t, session = null) {
   const escaped = run.outcome === 'escaped';
   ctx.fillStyle = escaped ? 'rgba(20, 30, 40, 0.62)' : 'rgba(50, 10, 8, 0.66)';
   ctx.fillRect(0, 0, W, H);
@@ -151,6 +151,7 @@ export function drawEnd(ctx, run, best, isNewBest, t) {
   ctx.lineWidth = 4;
   ctx.strokeStyle = '#2b1a12';
   ctx.stroke();
+  if (session) drawSessionTally(ctx, art.x + 16, art.y + 14, session);
 
   const cx = 712;
   ctx.save();
@@ -190,6 +191,19 @@ export function drawEnd(ctx, run, best, isNewBest, t) {
 
   drawButton(ctx, END_BUTTONS.again, { t, hint: 'Enter · R · Click' });
   drawButton(ctx, END_BUTTONS.title, { primary: false, hint: 'T' });
+}
+
+// This visit's record, so every end screen shows both ways a run can end.
+function drawSessionTally(ctx, x, y, session) {
+  roundRect(ctx, x, y, 344, 34, 17);
+  ctx.fillStyle = 'rgba(43, 26, 18, 0.85)';
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#f4c13d';
+  ctx.stroke();
+  outlinedText(ctx, 'THIS SESSION', x + 14, y + 17, { size: 11, fill: '#f4c13d', width: 3, align: 'left', family: FONT });
+  outlinedText(ctx, `${session.caught}× CAUGHT`, x + 222, y + 17, { size: 14, fill: '#ff7a5c', width: 3, align: 'right', family: FONT });
+  outlinedText(ctx, `${session.escaped}× ESCAPED`, x + 330, y + 17, { size: 14, fill: '#8fe07a', width: 3, align: 'right', family: FONT });
 }
 
 function drawCaughtScene(ctx, art, t) {

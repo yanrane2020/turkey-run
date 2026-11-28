@@ -53,7 +53,7 @@ node serve.ts          # then open http://localhost:8080 in desktop Chrome
 - `main.ts`: the hand-in program; copies `game/` and `screenshots/` to the output directory and
   writes `dossier.json` with the kit's `vendor/makefun-game.ts` (unchanged).
 - `screenshots/`: real renders, made by `tools/shoot.mjs` from the scenes in `shots.json`
-  (`?shot=play|title|caught|escaped` replays the game from a seed and freezes at that moment).
+  (`?shot=play|title|hide|caught|escaped` replays the game from a seed and freezes at that moment).
 - `tools/playtest.mjs`: a Playwright play test (title, caught, restart, escape) with real keyboard
   and mouse input that fails on any console error or network request.
 

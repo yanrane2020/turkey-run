@@ -2,7 +2,7 @@
 // (title → run → pause → caught or escaped → run again), routing keyboard and mouse to each.
 //
 // URL options: ?seed=N picks the run's seed, ?from=M starts runs M metres in (practice from a later
-// stage), ?shot=play|title|caught|escaped renders a frozen screenshot scene.
+// stage), ?shot=play|title|hide|caught|escaped renders a frozen screenshot scene.
 
 import { STEP, VIEW } from './config.js';
 import { createAudio } from './audio.js';
@@ -29,6 +29,7 @@ const game = {
   fromM: Math.max(0, Math.min(1190, Number(params.get('from')) || 0)),
   best: loadBest(),
   newBest: false,
+  session: { caught: 0, escaped: 0 },
   t: 0,
   endT: 0,
 };
@@ -91,6 +92,7 @@ function finishRun() {
   game.mode = 'end';
   game.endT = 0;
   audio.music(false);
+  game.session[game.run.outcome] += 1;
   if (game.run.score > game.best) {
     game.best = game.run.score;
     game.newBest = true;
@@ -160,7 +162,7 @@ function draw() {
   drawWorld(ctx, game.run);
   if (game.mode === 'play' || game.mode === 'paused') drawHud(ctx, game.run, { muted: audio.muted });
   if (game.mode === 'paused') drawPause(ctx);
-  if (game.mode === 'end') drawEnd(ctx, game.run, game.best, game.newBest, game.t);
+  if (game.mode === 'end') drawEnd(ctx, game.run, game.best, game.newBest, game.t, game.session);
 }
 
 // --- Boot ---------------------------------------------------------------------------------------
@@ -209,6 +211,7 @@ if (shot) {
     if (scene.mode === 'title') game.demo = scene.run;
     else game.run = scene.run;
     if (scene.mode === 'end') game.best = Math.max(game.best, scene.run.score);
+    if (scene.session) game.session = scene.session;
     draw();
   }
   document.body.dataset.shot = scene ? 'ready' : 'missing';
